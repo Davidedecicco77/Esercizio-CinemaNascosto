@@ -122,41 +122,46 @@ public class CinemaNascosto {
 	}	
 	
 	public void stampaMappaPosti() {
-		int capSinistra = 0, capCentrale = 0, capDestra = 0;
-		for (int b = 1; b <= getCapienza(); b++) {
-			int resto = b % 3;
-			if (resto == 1) capCentrale++;
-			else if (resto == 2) capSinistra++;
-			else capDestra++;
-		}
 		
-		int maxRighe = Math.max(capSinistra, Math.max(capCentrale, capDestra));
+		System.out.println("------------- MAPPA SALA (vista dall'alto) --------------");
+		System.out.println("   ================== SCHERMO ===================");
 		
-		System.out.println("--- MAPPA SALA (vista dall'alto) ---");
-		System.out.println("========== SCHERMO ==========");
-		System.out.println(" SINISTRA | CENTRALE | DESTRA");
+		int postiPerFila = 18;
+		int numFile = (getCapienza() + postiPerFila - 1) / postiPerFila;
 		
-		for (int i = 0; i < maxRighe; i++) {
-			String s, c, d;
+		for (int fila = 0; fila < numFile; fila++) {
+			for (int k = 0; k < 6; k++) {
+				int posto = fila * 18 + 2 + k * 3;
+				 
+				if (posto > getCapienza()) 
+					System.out.print("   "); 
+				else if (posto <= getTotaleSpettatori()) System.out.print("[O]");
+				else System.out.print("[ ]");
+			}  
 			
-			if (i < capSinistra) {
-				if (i < getZonaSinistra().size()) s = "[X]";
-				else s = "[O]";
-			} else s = "   ";
+			System.out.print("  ");
 			
-			if (i < capCentrale) {
-				if (i < getZonaCentrale().size()) c = "[X]";
-				else c = "[O]";
-			} else c = "   ";
+			for (int k = 0; k < 6; k++) {
+				int posto = fila * 18 + 1 + k * 3;
+				if (posto > getCapienza()) 
+					System.out.print("   ");  
+				else if (posto <= getTotaleSpettatori()) System.out.print("[O]");
+				else System.out.print("[ ]");
+			}
 			
-			if (i < capDestra) {
-				if (i < getZonaDestra().size()) d = "[X]";
-				else d = "[O]";
-			} else d = "   ";
+			System.out.print("  ");
 			
-			System.out.println("  " + s + "     |   " + c + "    |   " + d);
-		}  
+			for (int k = 0; k < 6; k++) {
+				int posto = fila * 18 + 3 + k * 3;
+				if (posto > getCapienza()) 
+					System.out.print("   ");  
+				else if (posto <= getTotaleSpettatori()) System.out.print("[O]");
+				else System.out.print("[ ]");
+			}
+			
+			System.out.println();
+	}  
 		
-		System.out.println("Legenda: [X] = occupato  [O] = libero");
+		System.out.println("Legenda: [O] = occupato  [ ] = libero");
 	}
 }
